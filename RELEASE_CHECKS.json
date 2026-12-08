@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-08",
+  "status": "PASS",
+  "numerical_replay": {
+    "fold": 0,
+    "seed": 42,
+    "topology": "sparse",
+    "readout": "spikes",
+    "precisions": [
+      "float_matched",
+      "6",
+      "8",
+      "12",
+      "16"
+    ],
+    "predictions": 1150,
+    "mismatches": 0
+  },
+  "fresh_rtl_replay": {
+    "widths": [
+      6,
+      8,
+      12,
+      16
+    ],
+    "arithmetic_cases": 109794,
+    "neuron_transactions": 16000,
+    "state_spike_pairs": 153600,
+    "mismatches": 0,
+    "backpressure_checked": true
+  },
+  "fresh_storage_comparison": [
+    {
+      "storage": "csr",
+      "state_spike_pairs": 9600,
+      "cycles_per_sample": 21987,
+      "mismatches": 0
+    },
+    {
+      "storage": "dense",
+      "state_spike_pairs": 9600,
+      "cycles_per_sample": 183901,
+      "mismatches": 0
+    }
+  ],
+  "source_model_and_rtl_unchanged": true,
+  "retained_tables_regenerated_byte_identically": true,
+  "publication_panels_rebuilt_successfully": true,
+  "measured_spectrum_plot": {
+    "physical_sweeps": 15,
+    "mean_frequency_load_points": 6460,
+    "smoothing": false,
+    "interpolation": false
+  },
+  "not_rerun": [
+    "full multi-seed numerical training experiment",
+    "FPGA synthesis/place-and-route"
+  ],
+  "scope": "These packaging checks repeat existing cases and do not increase the original research coverage totals."
+}

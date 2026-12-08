@@ -1,0 +1,4 @@
+-r requirements.txt
+Pillow==13.0.0
+ReportLab==4.4.9
+PyMuPDF==1.26.6

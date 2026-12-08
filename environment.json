@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04",
+  "python": "3.12",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "threadpoolctl": "3.6.0",
+    "python-docx": "1.2.0",
+    "yowasp-yosys": "0.71.0.0.post1285",
+    "yowasp-nextpnr-ecp5": "0.11.1.0.post826"
+  },
+  "iverilog": "12.0",
+  "yosys": "0.71",
+  "nextpnr": "0.11.1"
+}

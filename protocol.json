@@ -1,0 +1,34 @@
+{
+  "seeds": [
+    7,
+    42,
+    123,
+    999,
+    2024
+  ],
+  "widths": [
+    6,
+    8,
+    12,
+    16
+  ],
+  "neurons": 300,
+  "beta": 0.9,
+  "threshold": 1.0,
+  "warmup": 10,
+  "primary_topology": "sparse",
+  "secondary_topology": "legacy_dense",
+  "readouts": [
+    "membrane",
+    "spikes"
+  ],
+  "ridge_alpha": 1.0,
+  "fitting": "one full sweep per class; training-only standardisation imported from audited source",
+  "validation": "retained and reported; not used for configuration selection",
+  "test": "one whole sweep per class, rotated over three folds",
+  "precision": "Q3.(B-4) for B=6,8,12,16; common real input/current bounds [-8,7] and pre-reset membrane bounds [-1,7]",
+  "rounding": "nearest-even parameter/input export, floor for arithmetic right shifts",
+  "retraining": "separate host floating-point Ridge per precision; additional frozen float readout comparison",
+  "scope": "RTL implements input weighting, recurrent accumulation and neuron states; preprocessing, averaging, readout and voting on host",
+  "not_new_data": "all measurements previously available; this is a new hardware/numerical analysis, not independent external validation"
+}

@@ -1,72 +1,170 @@
-# Neuromorphic PMUT representations
+# Verified fixed-point spiking reservoir for PMUT spectra
 
-Code, measurements and fitted models for *Physical and Neuromorphic Representations of PMUT Electrical Spectra for Glucose Loading Classification*.
+This study provides a 300-neuron recurrent RTL engine and a controlled numerical
+precision/storage evaluation using experimentally acquired PMUT electrical spectra.
+It extends the original sensing benchmark in the parent repository. The separate
+GC–seRNN project is outside this directory.
 
-The workbook contains 126,000 samples across 22 recorded sweeps. The five-class benchmark uses 90,000 samples from 15 glucose sweeps, with three acquisitions at each of 50, 100, 250, 500 and 1000 mM. Each benchmark sweep has 6,000 samples with frequency, amplitude, phase, X and Y. Four signal channels form non-overlapping 128-sample windows; frequency is retained as provenance. Complete acquisitions are separated in the main benchmark folds.
+**Evidence:** numerical classification, RTL simulation, synthesis and place-and-route
+estimates. No FPGA board was programmed or measured, and no power result is reported.
+The PMUT supplies recorded measurements; the recurrence executes in the digital model
+and RTL. Standardisation, state averaging, Ridge classification and sweep voting run
+on the host.
 
-## Installation
+## Results at a glance
 
-Use Python 3.13 and the pinned scientific environment:
-
-```powershell
-python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt
-```
-
-Activate the environment or use its Python executable for the commands below. The pinned versions describe the environment used to regenerate and validate the supplied exports; they are not asserted to be the historical training environment.
-
-## Repository structure
-
-| Folder | Contents |
+| Quantity | Completed result |
 |---|---|
-| `data/raw/` | Original glucose workbook and separate baseline-liquid acquisitions |
-| `data/metadata/` | Dataset manifest, channels, acquisition settings, labels and window provenance |
-| `data/processed/` | 17-feature table and processed four-channel windows |
-| `data/splits/` | Exact physical-feature CV, sweep-rotation and precision manifests |
-| `src/` | Reusable data, model, training, inference, aggregation and evaluation code |
-| `configs/` | Recorded experiment settings, seeds, feature bands and precision protocol |
-| `notebooks/` | Numbered executable workflow for data preparation, evaluation and reporting |
-| `scripts/` | Data preparation, training, evaluation and reporting entry points |
-| `models/` | Original neural checkpoints and regenerated fitted feature/reservoir/precision models |
-| `results/` | Predictions, metrics, confusion matrices, logs, and archived evidence for [Tables S1–S14](results/supplementary/) |
-| `hardware/` | Single-neuron Q3.12 Verilog prototype and existing software test vectors |
-| `docs/` | Dataset/protocol definitions and results index |
+| Workload | 15 physical sweeps; five glucose loads; 690 nonoverlapping 128-sample windows |
+| Evaluation | Three whole-sweep folds × five paired reservoir seeds |
+| Arithmetic | Matched floating point and 6/8/12/16-bit Q3.F, with F = B − 4 |
+| Primary 12-bit accuracy | 81.65% per window; 85.33% after sweep voting |
+| Matched floating-point accuracy | 81.88% per window; 86.67% after sweep voting |
+| Main RTL verification | 109,794 arithmetic cases; 16,000 neuron transactions; 1,536,000 state/spike pairs; zero mismatches |
+| Same-network dense/CSR memory | 62 / 14 block RAMs on ECP5-45F |
+| Same-network dense/CSR schedule | 183,901 / 21,987 cycles per spectral sample |
+| Calculated CSR core latency | 56.29 ms per 128-sample window at 50 MHz, with no output stalls |
 
-## Reproduction
+Accuracy comes from the numerical model over the full test set. RTL equivalence
+covers the declared replay subset. Core latency excludes acquisition, transfers and
+host processing. Error bars across seeds describe initialisation variation, not
+uncertainty across independent devices. See [the numerical specification](NUMERICAL_SPECIFICATION.md).
 
-```powershell
-python scripts/prepare_data.py
-python scripts/evaluate.py
-python scripts/report.py
-python scripts/run_notebooks.py
-python scripts/verify_supplementary.py
+Two comparisons must be kept separate: **legacy versus sparse topology** compares
+approximately 90% versus 10% nonzero recurrent connections, while **dense versus CSR
+storage** stores the same sparse network in two memory layouts. Their results are
+not interchangeable. The [source audit](SOURCE_AUDIT.md) explains the original
+connectivity-mask and single-neuron-prototype issues.
+
+## Files
+
+| Location | Purpose |
+|---|---|
+| `rtl/lif_math.v`, `rtl/reservoir_core.v` | Signed LIF arithmetic/sequential neuron and complete recurrent engine |
+| `model.py` | Vectorised model and independent scalar integer oracle |
+| `inputs/` | Three prepared folds, ten reservoir-weight exports and source manifest |
+| `experiments.py`, `protocol.json` | Paired precision/topology/readout evaluation |
+| `verify.py`, `compare_storage.py` | Arithmetic, handshake, reset, replay, backpressure and schedule verification |
+| `synthesis.py` | ECP5 synthesis and three-seed place-and-route runs |
+| `results/` | All 1,200 metric rows, 138,000 test predictions, summary and source audit |
+| `deliverables/` | Compact precision, readout, topology and hardware tables |
+| `figures/` | Five vector panels, separate legends and technical architecture preview |
+| `evidence/` | Four ZIPs retaining full verification, routing, readout-model and figure evidence |
+| `unpack_evidence.py` | Validates and restores evidence directories |
+| `check_release.py` | Checks hashes and recomputes reported accuracies from retained predictions |
+| `smoke_test.py` | Replays saved test inputs through the numerical model and readout |
+| `BOARD_VALIDATION.md` | Proposed physical-board work; not completed evidence |
+
+The ZIPs keep this repository update below GitHub's 100-file browser-upload limit.
+They contain ordinary source/data files, not opaque executables. Their contents are
+available after one extraction command. Compiled simulators, regenerable feature
+caches, large synthesis netlists, private review notes and draft manuscripts are omitted.
+
+## Environment and quick checks
+
+Use a separate Python **3.12** virtual environment. The original parent benchmark
+has a different recorded environment. From `hdl_study/`:
+
+```bash
+python -m venv .venv
+# Activate .venv using the command appropriate for your operating system.
+python -m pip install -r requirements.txt
+python check_release.py
+python smoke_test.py
+python unpack_evidence.py
 ```
 
-The first command regenerates features, window datasets and benchmark split provenance from the original workbook. Evaluation reloads the saved models and checks their supporting predictions. Reporting regenerates numerical tables and confusion matrices. The [cross-model comparison](results/tables/cross_model_comparison.csv) includes SpikingCNN1D across all three folds. Reservoir sweep results use majority voting, with ties resolved by the smallest class index.
+The release check uses only Python's standard library. The smoke test uses the
+scientific dependencies and reads the saved readouts directly from their archive.
+`unpack_evidence.py` validates archive checksums and refuses to overwrite changed
+local outputs. Use `--overwrite` only when deliberately restoring archived results.
 
-To regenerate fitted models:
+Install Icarus Verilog 12.0 so that `iverilog` and `vvp` are on PATH. Then:
 
-```powershell
-python scripts/train.py --family features
-python scripts/train.py --family reservoir
-python scripts/train.py --family precision
+```bash
+python verify.py --bits 12 --quick
 ```
 
-To retrain a neural model using its recorded settings:
+Quick or arithmetic-only runs write under `results/quick_check/`, keeping the full
+coverage summaries intact. `--output-dir PATH` selects another location. An extracted
+Icarus installation is supported by `--iverilog-root PATH` (containing `bin/` and
+`lib/`); `IVERILOG_ROOT` provides the same setting for the other verification scripts.
 
-```powershell
-python scripts/train.py --family cnn1d --fold 0 --seed 7
-python scripts/train.py --family spiking_cnn1d --fold 0 --seed 7
+## Reproduce the full study
+
+The numerical experiment evaluates both topologies, both readout features, matched
+and original floating-point conditions, and all four widths. Reduced-precision
+readouts are evaluated both after retraining and with the matched floating readout
+frozen. This is the long-running classification command:
+
+```bash
+python experiments.py
+python verify.py
+python compare_storage.py
 ```
 
-New neural training runs are written under `results/new_runs/`; selected original checkpoints are retained. CNN1D's selected manuscript comparison uses seeds 7 and 42 over three folds; other saved CNN seeds remain available. Reservoir comparisons use five seeds per fold. SpikingCNN1D uses five seeds in each of all three sweep folds. Its mean window accuracy is 78.9%, with a population SD of 4.1 percentage points across fold means.
+For synthesis and routing, install `requirements-hardware.txt`. The commands use
+the seed-42 network, an ECP5 CABGA381 speed-grade-6 target and an internal 50 MHz
+constraint with automatic pin assignment:
 
-The precision comparison has its own grouped split and window-level evaluation. Its Ridge readout is independently retrained at each precision, including the float reference; preprocessing and readout fitting/scoring remain floating point. See [the exact precision protocol](docs/PRECISION.md).
+```bash
+python -m pip install -r requirements-hardware.txt
+python synthesis.py --bits 6 8 12 16 --pnr-seeds 1 2 3
+python synthesis.py --bits 12 --device 45k --pnr-seeds 1 2 3
+python synthesis.py --bits 12 --device 45k --dense --pnr-seeds 1 2 3
+python report_results.py
+```
 
-## Supplementary experiments
+Alternatively, after `unpack_evidence.py`, `report_results.py` regenerates tables
+and overview figures directly from the retained runs without retraining or routing.
+The optional `python synthesis.py --bits 12 --dense` reproduces the unsuccessful
+ECP5-25F attempt: this mapping needs 62 RAM blocks and the device supplies 56.
+The retained log documents that expected placement failure.
 
-The [supplementary results](results/supplementary/) include each published table, the archived run records, and the split and selection records. `python scripts/verify_supplementary.py` checks the reported statistics in Tables S1–S12 against this evidence. To rerun the matched three-fold channel ablation, use `python scripts/channel_ablation.py --output results/new_runs/channel_ablation`. The additional CNN search, window-length and readout comparisons are supplied as archived runs and table evidence. The fixed-point and HDL tables are linked to the [precision outputs](results/precision/) and [prototype](hardware/).
+To rebuild the compact publication panels in the requested paper style:
 
-## Licensing and citation
+```bash
+python -m pip install -r requirements-figures.txt
+python publication_figures/source/build_figures.py
+```
 
- If you use or build upon this work, please cite the associated publication(s) and this repository, including the release or commit used. Third-party materials remain subject to their original licences and attribution requirements.
+The full figure source contains the actual captured RTL trace and its provenance.
+An optional A4 layout template includes author placeholders and is not a finished
+submission page. Panel labels retain the original figure request and can be
+renumbered for the target manuscript.
+
+The measured 300–600 kHz dual-axis plot is also supplied in `figures/`,
+with amplitude as solid lines and phase as dotted lines. It averages the three
+recorded sweeps at each load without smoothing or interpolation. Its plotted
+values and source hash are in `deliverables/spectra_300_600kHz.csv` and
+`spectra_provenance.json`. Rebuild it from the parent repository's existing data:
+
+```bash
+python plot_spectra.py
+```
+
+## Input provenance and original-model audit
+
+The study imported the original repository at commit
+`a841467f52dcc0dc5843418aaf5268d8afc3716e`. The release was compared with repository
+commit `d05a5e2ea29aa0e900fdd09dd0a36f73f667c0f4` on 8 December 2026; only its root
+README had changed since the study snapshot. The prepared inputs allow offline
+reproduction without reimporting that snapshot.
+
+`inputs/source_manifest.json` contains import hashes and topology statistics.
+For a fresh copy of the original snapshot, optionally run:
+
+```bash
+git clone https://github.com/mz503/Neuromorphic-PMUT-Representations.git reference_repo
+git -C reference_repo checkout a841467f52dcc0dc5843418aaf5268d8afc3716e
+python audit_source.py --source reference_repo
+```
+
+The audit checks 6,900 archived predictions and reproduces the original prototype's
+compile failure. `prepare.py --source reference_repo` optionally recreates inputs.
+The original model/prototype files are preserved in the parent repository; this
+study does not silently substitute its results for the archived ones.
+
+Citation and data/code reuse follow the parent repository and the originating PMUT
+study. Cite the specific commit used. This update assigns no new licence and invents
+no publication identifier, author list or physical-hardware result.

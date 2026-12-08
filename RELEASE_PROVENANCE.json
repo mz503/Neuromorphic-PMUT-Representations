@@ -1,0 +1,19 @@
+{
+  "prepared_date": "2026-12-08",
+  "repository": "https://github.com/mz503/Neuromorphic-PMUT-Representations",
+  "compared_repository_commit": "d05a5e2ea29aa0e900fdd09dd0a36f73f667c0f4",
+  "study_source_commit": "a841467f52dcc0dc5843418aaf5268d8afc3716e",
+  "scope": "HDL/FPGA research only; GC-seRNN project excluded by author request",
+  "source_package": "PMUT_HDL_Submission_Package.zip",
+  "source_package_sha256": "068d141d90be6fecef0bb6631255ec51a91943ec476b403f872a572683150125",
+  "scientific_model_changed_during_packaging": false,
+  "rtl_changed_during_packaging": false,
+  "physical_fpga_measurements_included": false,
+  "excluded": [
+    "private author/reviewer notes",
+    "unsubmitted manuscript drafts",
+    "compiled simulator binaries",
+    "regenerable feature caches and synthesis netlists",
+    "separate GC-seRNN study"
+  ]
+}
