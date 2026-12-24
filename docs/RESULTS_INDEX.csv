@@ -1,15 +1,27 @@
 claim_or_asset,supporting_output,reproduction_command
-Physical-feature comparison,results/archive/feature_ml/high-glucose_baseline_summary.csv,python scripts/report.py
-Random Forest confusion,results/predictions/identified_predictions.csv,python scripts/report.py
-Reservoir fold comparison,results/tables/reservoir_fold_means.csv,python scripts/report.py
-Selected model comparison,results/tables/cross_model_comparison.csv,python scripts/report.py
-CNN1D and three-fold SpikingCNN1D,results/tables/neural_fold_means.csv,python scripts/evaluate.py
-Precision table and each condition,results/precision/README.md,python scripts/train.py --family precision
-Feature imputation sensitivity,results/tables/feature_imputation_comparison.csv,python scripts/train.py --family features
-All individual predictions and class scores,results/predictions/identified_predictions.csv,python scripts/report.py
-Single-neuron HDL,hardware/README.md,Unverified single-neuron prototype and software reference vectors
-S1: Matched channel ablation,results/supplementary/S01_channel_ablation/,python scripts/verify_supplementary.py
-S2–S4: CNN parameter selection,results/supplementary/S02_S04_cnn_search/,python scripts/verify_supplementary.py
-S5–S6: Window length and spectrum matching,results/supplementary/S05_S06_window_and_matching/,python scripts/verify_supplementary.py
-"S7–S12: Alternative partitions, readouts, nested CV and leave-one-sweep-out",results/supplementary/S07_S12_partition_and_readout/,python scripts/verify_supplementary.py
-S13–S14: Fixed-point mapping and declared LIF ports,results/supplementary/tables/,See docs/PRECISION.md and hardware/README.md
+Fig. 1a: Dual-electrode PMUT cross-section,figures/ieee_sensors/Figure_01a.png,Manuscript artwork; no regeneration required
+Fig. 1b: Measurement assembly,figures/ieee_sensors/Figure_01b.png,Manuscript artwork; no regeneration required
+Fig. 1c: Membrane vibration in air,figures/ieee_sensors/Figure_01c.jpg,Manuscript artwork; no regeneration required
+Fig. 2: Glucose amplitude and phase responses,figures/ieee_sensors/Figure_02.png,Manuscript artwork; no regeneration required
+Fig. 3: Classification workflow,figures/ieee_sensors/Figure_03.png,Manuscript artwork; no regeneration required
+Fig. 4: Accuracy and macro-F1 of physical-feature classifiers,results/ieee_sensors/Figure_04_data.csv,python scripts/ieee_report.py
+Fig. 5: Random forest confusion matrix,results/ieee_sensors/Figure_05_data.csv,python scripts/ieee_report.py
+Fig. 6: Reservoir accuracy by fold,results/ieee_sensors/Figure_06_data.csv,python scripts/ieee_report.py
+Fig. 7: Comparison across sweep partitions,results/ieee_sensors/Figure_07_data.csv,python scripts/ieee_report.py
+Fig. 8: Effect of recurrent feedback,results/feedback_check/S13_recurrence-ablation.csv,python scripts/ieee_report.py
+CNN results,results/ieee_sensors/cnn_summary.csv,python scripts/ieee_report.py
+Paired sweep predictions,results/feedback_check/sweep_predictions.csv,python scripts/ieee_report.py
+Paired window predictions,results/feedback_check/window_predictions.csv,python scripts/ieee_report.py
+Table S1,results/supplementary/tables/S01_channel-ablation.csv,python scripts/verify_supplementary.py
+Table S2,results/supplementary/tables/S02_cnn-width-search.csv,python scripts/verify_supplementary.py
+Table S3,results/supplementary/tables/S03_cnn-kernel-search.csv,python scripts/verify_supplementary.py
+Table S4,results/supplementary/tables/S04_cnn-search.csv,python scripts/verify_supplementary.py
+Table S5,results/supplementary/tables/S05_window-sensitivity.csv,python scripts/verify_supplementary.py
+Table S6,results/supplementary/tables/S06_spectrum-matching.csv,python scripts/verify_supplementary.py
+Table S7,results/supplementary/tables/S07_sweep-assignments.csv,python scripts/verify_supplementary.py
+Table S8,results/supplementary/tables/S08_alternative-partitions.csv,python scripts/verify_supplementary.py
+Table S9,results/supplementary/tables/S09_concentration-partition-errors.csv,python scripts/verify_supplementary.py
+Table S10,results/supplementary/tables/S10_gap-bridging.csv,python scripts/verify_supplementary.py
+Table S11,results/supplementary/tables/S11_nested-lsm.csv,python scripts/verify_supplementary.py
+Table S12,results/supplementary/tables/S12_leave-one-sweep-out.csv,python scripts/verify_supplementary.py
+Table S13,results/supplementary/tables/S13_recurrence-ablation.csv,python scripts/ieee_report.py

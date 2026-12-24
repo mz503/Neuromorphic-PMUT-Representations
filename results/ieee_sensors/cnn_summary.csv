@@ -1,0 +1,4 @@
+model,evaluation,accuracy_pct,sd_folds_pp,n_folds,seeds_per_fold
+CNN1D,window,79.188406,6.675986,3,5
+CNN1D,sweep_majority_vote,78.666667,6.798693,3,5
+SpikingCNN1D,window,78.869565,4.076768,3,5

@@ -1,0 +1,11 @@
+model,group,n_partitions,accuracy_pct,sd_partitions_pp
+matching,original,3,73.333333,18.856181
+matching,additional,15,73.333333,15.776213
+rf_physical,original,3,80.0,13.063945
+rf_physical,additional,15,84.266667,10.679992
+cnn1d,original,3,78.666667,6.798693
+cnn1d,additional,15,79.733333,7.075466
+esn,original,3,84.0,8.640988
+esn,additional,15,78.666667,13.359973
+lsm,original,3,88.0,11.775681
+lsm,additional,15,80.533333,14.669091

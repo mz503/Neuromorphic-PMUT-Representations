@@ -2,86 +2,82 @@
   {
     "figure": 1,
     "panel": "a",
-    "file": "figures/final/Figure_01a.jpg",
-    "source_asset": "Fig. Z1.jpg",
-    "asset_type": "final raster panel"
+    "file": "figures/ieee_sensors/Figure_01a.png",
+    "title": "Dual-electrode PMUT cross-section",
+    "source_asset": "Manuscript artwork"
   },
   {
     "figure": 1,
     "panel": "b",
-    "file": "figures/final/Figure_01b.jpg",
-    "source_asset": "Fig. Z2.jpg",
-    "asset_type": "final raster panel"
+    "file": "figures/ieee_sensors/Figure_01b.png",
+    "title": "Measurement assembly",
+    "source_asset": "Manuscript artwork"
   },
   {
     "figure": 1,
     "panel": "c",
-    "file": "figures/final/Figure_01c.jpg",
-    "source_asset": "Fig. Z3.jpg",
-    "asset_type": "final raster panel"
+    "file": "figures/ieee_sensors/Figure_01c.jpg",
+    "title": "Membrane vibration in air",
+    "source_asset": "Manuscript artwork"
   },
   {
     "figure": 2,
-    "panel": "a",
-    "file": "figures/final/Figure_02a.png",
-    "source_asset": "Fig. Z4.png",
-    "numerical_data": "data/raw/"
-  },
-  {
-    "figure": 2,
-    "panel": "b",
-    "file": "figures/final/Figure_02b.png",
-    "source_asset": "Fig. Z5.png",
-    "numerical_data": "data/raw/"
-  },
-  {
-    "figure": 2,
-    "panel": "c",
-    "file": "figures/final/Figure_02c.png",
-    "source_asset": "Fig. Z6.png",
+    "panel": "",
+    "file": "figures/ieee_sensors/Figure_02.png",
+    "title": "Glucose amplitude and phase responses",
+    "source_asset": "Manuscript artwork",
     "numerical_data": "data/raw/"
   },
   {
     "figure": 3,
     "panel": "",
-    "file": "figures/final/Figure_03.jpg",
-    "source_asset": "Fig. Z7.jpg",
-    "asset_type": "final raster panel"
+    "file": "figures/ieee_sensors/Figure_03.png",
+    "title": "Classification workflow",
+    "source_asset": "Manuscript artwork"
   },
   {
     "figure": 4,
     "panel": "",
-    "file": "figures/final/Figure_04.png",
-    "source_asset": "Fig. C1.png",
-    "plotting_code": "src/pmut_models/reporting.py:make_figures",
-    "reproduction_command": "python scripts/report.py",
-    "numerical_data": "results/archive/feature_ml/high-glucose_baseline_summary.csv"
+    "file": "figures/ieee_sensors/Figure_04.pdf",
+    "title": "Accuracy and macro-F1 of physical-feature classifiers",
+    "numerical_data": "results/ieee_sensors/Figure_04_data.csv",
+    "plotting_script": "scripts/plot_sensors_results.py",
+    "reproduction_command": "python scripts/ieee_report.py"
   },
   {
     "figure": 5,
     "panel": "",
-    "file": "figures/final/Figure_05.png",
-    "source_asset": "Fig. C3.png",
-    "plotting_code": "src/pmut_models/reporting.py:make_figures",
-    "reproduction_command": "python scripts/report.py",
-    "numerical_data": "figures/regenerated/Figure_05_data.csv"
+    "file": "figures/ieee_sensors/Figure_05.pdf",
+    "title": "Random forest confusion matrix",
+    "numerical_data": "results/ieee_sensors/Figure_05_data.csv",
+    "plotting_script": "scripts/plot_sensors_results.py",
+    "reproduction_command": "python scripts/ieee_report.py"
   },
   {
     "figure": 6,
     "panel": "",
-    "file": "figures/final/Figure_06.png",
-    "source_asset": "Fig. C4.png",
-    "plotting_code": "src/pmut_models/reporting.py:make_figures",
-    "reproduction_command": "python scripts/report.py",
-    "numerical_data": "figures/regenerated/Figure_06_data.csv"
+    "file": "figures/ieee_sensors/Figure_06.pdf",
+    "title": "Reservoir accuracy by fold",
+    "numerical_data": "results/ieee_sensors/Figure_06_data.csv",
+    "plotting_script": "scripts/plot_sensors_results.py",
+    "reproduction_command": "python scripts/ieee_report.py"
   },
   {
     "figure": 7,
     "panel": "",
-    "file": "figures/final/Figure_07.png",
-    "source_asset": "Fig. C2.png",
-    "plotting_code": "src/pmut_models/reporting.py:make_figures",
-    "reproduction_command": "python scripts/report.py",
-    "numerical_data": "figures/regenerated/Figure_07_data.csv"
+    "file": "figures/ieee_sensors/Figure_07.pdf",
+    "title": "Comparison across sweep partitions",
+    "numerical_data": "results/ieee_sensors/Figure_07_data.csv",
+    "plotting_script": "scripts/plot_sensors_results.py",
+    "reproduction_command": "python scripts/ieee_report.py"
+  },
+  {
+    "figure": 8,
+    "panel": "",
+    "file": "figures/ieee_sensors/Figure_08.pdf",
+    "title": "Effect of recurrent feedback",
+    "numerical_data": "results/feedback_check/S13_recurrence-ablation.csv",
+    "plotting_script": "scripts/plot_sensors_results.py",
+    "reproduction_command": "python scripts/ieee_report.py"
   }
 ]

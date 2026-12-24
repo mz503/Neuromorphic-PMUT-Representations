@@ -1,0 +1,10 @@
+fold,model,accuracy_pct,sd_seeds_pp,n_seeds
+0,ESN,76.0,8.0,5
+0,LSM_membrane,60.0,0.0,5
+0,LSM_spikes,72.0,9.797959,5
+1,ESN,96.0,8.0,5
+1,LSM_membrane,80.0,0.0,5
+1,LSM_spikes,100.0,0.0,5
+2,ESN,80.0,0.0,5
+2,LSM_membrane,80.0,0.0,5
+2,LSM_spikes,92.0,9.797959,5
